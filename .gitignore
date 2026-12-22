@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Local secrets & runtime configs
+.env
+config/pipeline_config.json
+
+# Workspace outputs & Blender binaries
+workspace/
+*.blend
+*.blend1
+*.exr
+*.log
+*.pid
+uploader_state/
+
+# IDE & OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

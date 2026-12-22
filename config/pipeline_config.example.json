@@ -1,0 +1,20 @@
+{
+  "runtime": {
+    "workspace_dir": "./workspace",
+    "deliver_dir": "./workspace/deliveries",
+    "blender_executable": "blender",
+    "python_executable": ""
+  },
+  "storage": {
+    "endpoint": "https://storage.example.invalid",
+    "bucket": "your-bucket",
+    "region": "us-east-1",
+    "profile": "",
+    "upload_prefix": "your-project/uploads",
+    "upload_directory": ""
+  },
+  "review_api": {
+    "base_url": "https://review.example.invalid/v1",
+    "model": "gpt-4o"
+  }
+}
