@@ -1,94 +1,53 @@
 # BlenderCreator Pipeline
 
-**在 Blender 中批量搭建产品场景、规划四机位运镜并校验交付工程。**
+**一套产品场景，四条 45 秒运镜。** 在 Blender 侧栏检查穿模、规划相机轨迹、生成独立工程，按需渲染 16 张关键帧。
 
-一套布景生成四条镜头轨迹，分别保存工程并抽帧对比。这样可以固定模型、材质与灯光，单独判断相机运动是否展示了新的产品细节。先审主视角，再审动态镜头，避免把同一个资产问题带进四套渲染任务。
+[![Blender 5.3+](https://img.shields.io/badge/Blender-5.3%2B-e87d0d)](docs/quickstart.md) [![Release](https://img.shields.io/badge/Preview-v0.1.0-397cca)](https://github.com/doudou0907/BlenderCreator-Pipeline/releases/tag/v0.1.0) [![MIT](https://img.shields.io/badge/License-MIT-52616b)](LICENSE)　[English](README.en.md)
 
-[美术验收与返工](docs/art-review.md) · [四机位关键帧](docs/cameras.md) · [灯光对比](docs/lighting.md) · [生产流程](#workflow) · [本地运行](#start)
+**[下载 Blender 扩展 ZIP](https://github.com/doudou0907/BlenderCreator-Pipeline/releases/download/v0.1.0/blendercreator_pipeline-0.1.0.zip)**　·　[安装与排错](docs/quickstart.md)　·　[场景图册](docs/gallery.md)　·　[美术审查](docs/art-examples.md)　·　[命令行与架构](docs/pipeline.md)
 
-### 01　精密机械
+| 建立环境 · F12 | 推近机芯 · F616 | 回到全景 · F1069 |
+| :---: | :---: | :---: |
+| [![怀表全景](docs/images/frames/horology-1-1.jpg)](docs/images/frames/horology-1-1.jpg) | [![机芯特写](docs/images/frames/horology-1-3.jpg)](docs/images/frames/horology-1-3.jpg) | [![收尾构图](docs/images/frames/horology-1-4.jpg)](docs/images/frames/horology-1-4.jpg) |
 
-| 机械怀表 | 古董裁缝工坊 |
-| :--- | :--- |
-| [![机械怀表](docs/images/02_showcase_horology_workbench.jpg)](docs/images/02_showcase_horology_workbench.jpg) | [![古董裁缝工坊](docs/images/05_tailor.jpg)](docs/images/05_tailor.jpg) |
-| 观察镜头推进时表盘刻度与机芯细节的变化。 [场景脚本](examples/horology_workbench_atelier.py) | 用局部暖光突出缝纫机上的金饰、铸铁磨损与木纹。 [场景脚本](examples/antique_tailor_atelier.py) |
+同一台相机沿连续轨迹运动。把布景、材质和灯光固定下来，就能单独比较相机运动带来的构图变化。[查看两套场景的 32 张关键帧 →](docs/cameras.md)
 
-### 02　美妆静物
+## 第一次使用
 
-| 日光精华瓶 | 琥珀香水 |
-| :--- | :--- |
-| [![日光精华瓶](docs/images/03_showcase_luxury_cosmetics.jpg)](docs/images/03_showcase_luxury_cosmetics.jpg) | [![琥珀香水](docs/images/06_noir.jpg)](docs/images/06_noir.jpg) |
-| 用拱廊、石材和侧光衬托透明瓶身与金属滴管。 [场景脚本](examples/luxury_cosmetics_atelier.py) | 通过背光屏风分离深色瓶身、琥珀色液体与背景。 [场景脚本](examples/noir_parfum_atelier.py) |
+1. 下载上方 ZIP。在 Blender 的 **编辑 → 偏好设置 → 获取扩展** 右上角菜单选择 **从磁盘安装**。
+2. 回到 3D 视图，按 **N → BlenderCreator → Try Watch Demo**。示例在本地生成，无需 API Key。
+3. 显示 **Complete** 后点 **Open Output**。打开 `Cam01.blend` 至 `Cam04.blend`，按小键盘 0 查看相机，播放时间轴。
 
-### 03　汽车
-
-| Ferrari 296 GTB 展厅 | AMG GT3 维修区 |
-| :--- | :--- |
-| [![Ferrari 296 GTB 展厅](docs/images/04_showcase_hypercar_showroom.jpg)](docs/images/04_showcase_hypercar_showroom.jpg) | [![AMG GT3 维修区](docs/images/07_gt3.jpg)](docs/images/07_gt3.jpg) |
-| 用车身轮廓光和地面反射勾勒曲面。 [场景脚本](examples/hypercar_showroom_atelier.py) | 用顶灯和侧向光带呈现金属车漆与湿地反射。 [场景脚本](examples/gt3_motorsport_paddock.py) |
-
-## 一张图为什么会被退回
-
-裁缝工坊要展示缝纫机的铸铁质感和金饰。早期预览中，桌面反光占据了大块前景。最终选片让机身成为画面最醒目的部分，同时保留木纹和工具细节。
-
-| 早期预览 · 桌面亮区分散注意力 | 首页选片 · 局部暖光突出机身 |
+| 侧栏操作 | 结果 |
 | --- | --- |
-| [![早期预览](docs/images/lighting/tailor-review.png)](docs/images/lighting/tailor-review.png) | [![暗调聚光](docs/images/05_tailor.jpg)](docs/images/05_tailor.jpg) |
+| **Check Intersections** | 检查已保存场景中的网格相交，输出问题对象清单。 |
+| **Build 4 Cameras** | 读取已保存的场景，生成四套相机工程并逐一重开校验。 |
+| **Render 16 Cycles frames** | 勾选后额外渲染每个机位的四个时间点，方便横向比较。 |
 
-**验收顺序**　先排除穿模、贴图丢失、严重遮挡和镜头穿帮，再检查构图、灯光、材质、场景搭配、色彩与运镜。模型问题退回建模，布光和道具问题退回组装，仅在特定机位出现的问题优先检查相机轨迹。
+每个任务写入独立文件夹，保留日志和报告。已在 Windows 的 Blender 5.3.1 上验证。自定义场景需要活动相机、可识别的主体和足够的布景范围。[准备自己的场景 →](docs/quickstart.md)
 
-[六组实图 · 18 条审图示例](docs/art-examples.md) · [评分标准与自动退回条件](docs/art-review.md)
+## 六个场景，三种审查重点
 
-<a id="workflow"></a>
-## 从资产到交付
+| 精密机械 · 结构 | 美妆静物 · 材质 | 汽车 · 反射 |
+| :---: | :---: | :---: |
+| [![怀表](docs/images/02_showcase_horology_workbench.jpg)](docs/art-examples.md#watch) | [![精华瓶](docs/images/03_showcase_luxury_cosmetics.jpg)](docs/art-examples.md#serum) | [![跑车展厅](docs/images/04_showcase_hypercar_showroom.jpg)](docs/art-examples.md#paint) |
+| [![古董裁缝工坊](docs/images/05_tailor.jpg)](docs/art-examples.md#tailor) | [![琥珀香水](docs/images/06_noir.jpg)](docs/art-examples.md#noir) | [![GT3 维修区](docs/images/07_gt3.jpg)](docs/art-examples.md#paint) |
+| 特写可以裁掉哪些结构？ | 玻璃怎样与金属区分？ | 反光是否掩盖车身曲面？ |
 
-完整生产流程由五个 Agent 分工协作。仓库公开了场景示例和部分执行、质检及交付模块。参考图检索、Blender MCP 建模和五个 Agent 的编排依赖外部环境。
+点击图片查看判断依据。怀表示例随扩展提供，其余场景可在[图册中查看源码](docs/gallery.md)。[对比 12 种布光 →](docs/lighting.md)
 
-| 环节 | 实现与检查 |
+## 为什么需要独立审图
+
+工程可以正常打开，画面也可能需要返工。裁缝工坊的早期预览里，桌面反光把视线从机身引开。调整灯位后，铸铁磨损和金饰成了视觉重点。[查看前后对照](docs/gallery.md#comparison) · [18 条返工示例 →](docs/art-examples.md)
+
+| 使用范围 | 包含内容 |
 | --- | --- |
-| 资产建模 | 建模 Agent 检索高清参考图，通过 Blender MCP 制作模型。 |
-| 场景组装 | 组装 Agent 选取 BlenderKit 模型和场景素材，完成布景、材质与灯光配置。参见 [六个场景脚本](examples/)。 |
-| 质量审核 | 质检 Agent 复核模型与场景，问题退回对应环节。仓库提供 [几何相交检查](src/qa/check_clipping.py) 和 [视觉审核流程](src/qa/qa_director.py)。 |
-| 运镜与渲染 | 运镜 Agent 配置镜头和渲染参数。[轨迹规划](src/pipeline/auto_plan_scene.py) → [生成四套工程](src/pipeline/build_cam_variants.py) → [重开核验](src/qa/verify_delivery.py) → [Cycles 抽帧](src/pipeline/render_cycles_multicam.py)。 |
-| 远端交付 | 上传 Agent 将结果提交到远端。[批量上传模块](src/storage/batch_uploader.py) 校验文件状态与远端对象。 |
+| **本地扩展** | 场景示例、几何检查、四机位生成、重开验证与抽帧。 |
+| **[生产管线源码](docs/pipeline.md)** | 提供视觉审核、任务领取、返工和存储模块。完整五智能体协作依赖外部编排与服务。 |
+| **[美术验收规范](docs/art-review.md)** | 商业样片人工评分、退回条件与复检方法。现有动画审核程序另用十分制。 |
 
-![BlenderCreator 管线架构](docs/images/01_pipeline_architecture.png)
+## 开发与反馈
 
-<a id="start"></a>
-## 本地运行
+[构建和测试](CONTRIBUTING.md)　·　[更新记录](CHANGELOG.md)　·　[反馈问题](https://github.com/doudou0907/BlenderCreator-Pipeline/issues/new/choose)　·　[MIT 许可](LICENSE)
 
-以下以机械怀表为例。使用 Blender 5.3，确保终端可以调用 `blender`。在仓库根目录运行，建议使用独立的 Python 虚拟环境。单元测试无需启动 Blender。
-
-```bash
-python -m pip install -r requirements.txt
-python -m unittest discover -s tests -v
-```
-
-### 1　搭建母版并检查几何
-
-```bash
-blender -b --factory-startup --python-exit-code 1 -P examples/horology_workbench_atelier.py -- --output ./workspace/watch --samples 64
-blender -b ./workspace/watch/HOROLOGY_WORKBENCH.blend --python-exit-code 1 -P src/qa/check_clipping.py -- --json ./workspace/watch/clip_report.json
-```
-
-### 2　规划镜头并生成四套工程
-
-```bash
-blender -b ./workspace/watch/HOROLOGY_WORKBENCH.blend --python-exit-code 1 -P src/pipeline/auto_plan_scene.py -- 000001 HOROLOGY_WORKBENCH ./workspace/watch/plan.json
-blender -b ./workspace/watch/HOROLOGY_WORKBENCH.blend --python-exit-code 1 -P src/pipeline/build_cam_variants.py -- ./workspace/watch/plan.json ./workspace/watch ./workspace/watch/preview --skip-render
-```
-
-### 3　重开工程并抽帧
-
-```bash
-blender -b --factory-startup --python-exit-code 1 -P src/qa/verify_delivery.py -- ./workspace/watch ./workspace/watch/verify_report.json
-blender -b --factory-startup --python-exit-code 1 -P src/pipeline/render_cycles_multicam.py -- --scene-dir ./workspace/watch --samples 64
-```
-
-每一步成功后再运行下一步。若覆盖检查失败，先检查镜头构图和场景边界。四套工程使用 EEVEE 进行一致性检查，抽帧脚本在内存中切换到 Cycles，将结果写入 `workspace/watch/preview_cycles/`。
-
-### 配置与许可
-
-- 远端存储和视觉审核按需配置。复制 [配置模板](config/pipeline_config.example.json) 为本地 `config/pipeline_config.json`，密钥使用环境变量 `BLENDERCREATOR_REVIEW_API_KEY`。运行批量上传前请检查本地清理选项。
-- 裁缝工坊和汽车示例会访问 BlenderKit、Poly Haven。资源可用性和授权要求以对应平台为准。仓库不附带第三方模型、贴图包或本地工程。
-- 仓库代码采用 [MIT 许可](LICENSE)。第三方资产、商标与品牌标识不包含在该代码许可内。
+代码采用 MIT 许可。第三方模型、贴图与品牌标识遵循各自授权。

@@ -1,0 +1,25 @@
+name: Bug report / 问题反馈
+description: Report a reproducible issue with installation, cameras, QA or rendering
+title: "[Bug] "
+body:
+  - type: input
+    id: environment
+    attributes:
+      label: Environment / 运行环境
+      placeholder: "Windows 11, Blender 5.3.1, extension 0.1.0, RTX 4070"
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps / 复现步骤
+      description: Include the button or CLI command and whether the watch demo works.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual results / 预期与实际结果
+      description: Paste relevant job.log lines. Remove personal paths, credentials and private assets.
+    validations:
+      required: true

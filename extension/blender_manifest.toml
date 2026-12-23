@@ -1,0 +1,14 @@
+schema_version = "1.0.0"
+id = "blendercreator_pipeline"
+version = "0.1.0"
+name = "BlenderCreator Pipeline"
+tagline = "Plan four product camera moves and audit mesh intersections"
+maintainer = "Yu Jiaming"
+type = "add-on"
+website = "https://github.com/doudou0907/BlenderCreator-Pipeline"
+tags = ["Camera", "Render"]
+blender_version_min = "5.3.0"
+license = ["SPDX:MIT"]
+
+[permissions]
+files = "Read scenes and write camera variants, previews and reports"
