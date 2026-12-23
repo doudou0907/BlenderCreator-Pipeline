@@ -1,6 +1,6 @@
 # 同场景灯光对比
 
-[返回首页](../README.md) · [美术验收标准](art-review.md) · [四机位对比](cameras.md)
+[返回首页](../README.md) · [怎样判断布光问题](art-examples.md#tailor) · [美术验收标准](art-review.md) · [四机位对比](cameras.md)
 
 每组固定构图，对比主光方向、色温和反射变化。以下为不同布光方案的渲染记录，示例脚本只包含单套布光。
 
