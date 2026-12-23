@@ -6,11 +6,15 @@
 
 **[下载 Blender 扩展 ZIP](https://github.com/doudou0907/BlenderCreator-Pipeline/releases/download/v0.1.0/blendercreator_pipeline-0.1.0.zip)**　·　[安装与排错](docs/quickstart.md)　·　[场景图册](docs/gallery.md)　·　[美术审查](docs/art-examples.md)　·　[命令行与架构](docs/pipeline.md)
 
+| 45 秒一镜到底运镜实录（Cycles OptiX） | Blender 5.3 侧栏插件实机界面 |
+| :---: | :---: |
+| [![45 秒一镜到底运镜实录](docs/images/demo_multicam.gif)](docs/cameras.md) | [![Blender 5.3 BlenderCreator 侧栏实机界面](docs/images/blender_addon_panel.jpg)](docs/images/blender_addon_panel.jpg) |
+
 | 建立环境 · F12 | 推近机芯 · F616 | 回到全景 · F1069 |
 | :---: | :---: | :---: |
 | [![怀表全景](docs/images/frames/horology-1-1.jpg)](docs/images/frames/horology-1-1.jpg) | [![机芯特写](docs/images/frames/horology-1-3.jpg)](docs/images/frames/horology-1-3.jpg) | [![收尾构图](docs/images/frames/horology-1-4.jpg)](docs/images/frames/horology-1-4.jpg) |
 
-同一台相机沿连续轨迹运动。把布景、材质和灯光固定下来，就能单独比较相机运动带来的构图变化。[查看两套场景的 32 张关键帧 →](docs/cameras.md)
+同一台相机沿连续轨迹运动。把布景、材质和灯光固定下来，就能单独比较相机运动带来的构图变化。[查看全部 6 套场景的 96 张多机位关键帧 →](docs/cameras.md)
 
 ## 第一次使用
 

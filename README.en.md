@@ -4,9 +4,15 @@
 
 Turn a staged product scene into **four 45-second camera moves**. Check mesh intersections, reopen each camera project for consistency and optionally render a 16-frame Cycles contact sequence. The extension works locally without an API key.
 
+| 45s Single-Take Camera Reel (Cycles OptiX) | Blender 5.3 N-Panel Extension UI |
+| :---: | :---: |
+| [![45s Single-Take Camera Reel](docs/images/demo_multicam.gif)](docs/cameras.md) | [![BlenderCreator N-Panel UI in Blender 5.3](docs/images/blender_addon_panel.jpg)](docs/images/blender_addon_panel.jpg) |
+
 | Establishing view | Detail | Return |
 | --- | --- | --- |
 | ![Watch establishing view](docs/images/frames/horology-1-1.jpg) | ![Watch mechanism](docs/images/frames/horology-1-3.jpg) | ![Watch return](docs/images/frames/horology-1-4.jpg) |
+
+[Browse all 6 scenes · 96 Cycles multi-cam frames →](docs/cameras.md)
 
 ## Try the watch demo
 

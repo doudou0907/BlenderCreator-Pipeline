@@ -756,7 +756,7 @@ finish_mesh("E01c_Warm_Podium_Light_Thread", bm_halo, mat_floor_halo, parent=gal
 make_box("E02a_Back_Concrete_Gallery_Wall", 42.0, 0.8, -2.0, 14.0, mat_concrete_dark, pos=(0.0, 14.8, 0.0), parent=gal_root)
 make_box("E02b_Left_Concrete_Gallery_Wall", 0.8, 42.0, -2.0, 14.0, mat_concrete_dark, pos=(-7.6, 1.5, 0.0), parent=gal_root)
 make_box("E02c_Front_Concrete_Wall", 42.0, 0.8, -2.0, 14.0, mat_concrete_dark, pos=(0.0, -12.5, 0.0), parent=gal_root)
-roof_ob = make_box("E02d_Gallery_Roof_Slab", 42.0, 42.0, 5.65, 6.2, mat_concrete_dark, pos=(0.0, 1.5, 0.0), parent=gal_root)
+roof_ob = make_box("E02d_Gallery_Roof_Ceiling", 42.0, 42.0, 5.65, 6.2, mat_concrete_dark, pos=(0.0, 1.5, 0.0), parent=gal_root)
 roof_ob.visible_glossy = False
 roof_ob.visible_transmission = False
 
@@ -814,7 +814,7 @@ for cx_ch, r_ch in [(-2.6, radians(22)), (-1.0, radians(-22))]:
     for dx_a in (-0.36, 0.36):
         make_box(f"Arm_{int(dx_a*10)}", 0.10, 0.70, 0.24, 0.62, mat_cognac_leather, pos=(dx_a, 0, 0), parent=ch_root, bevel=0.02)
         make_box(f"Leg_{int(dx_a*10)}", 0.05, 0.66, 0.0, 0.24, mat_brushed_bronze, pos=(dx_a, 0, 0), parent=ch_root)
-make_box("E06k_Mezz_Coffee_Table", 1.15, 0.65, 3.43, 3.82, mat_planter_stone, pos=(0.35, 10.45, 0.0), parent=gal_root, bevel=0.02)
+make_box("E06k_Mezz_Coffee_Console", 1.15, 0.65, 3.43, 3.82, mat_planter_stone, pos=(0.35, 10.45, 0.0), parent=gal_root, bevel=0.02)
 make_box("E06l_Mezz_Design_Credenza", 2.60, 0.72, 3.43, 4.24, mat_walnut, pos=(2.75, 11.2, 0.0), parent=gal_root, bevel=0.015)
 make_box("E06m_Mezz_Pendant_Bar", 2.20, 0.08, 5.02, 5.08, mat_warm_cove, pos=(2.75, 11.2, 0.0), parent=gal_root)
 

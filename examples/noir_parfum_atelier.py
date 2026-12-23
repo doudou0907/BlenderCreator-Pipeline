@@ -426,12 +426,12 @@ def make_fluted_cylinder(name, r_outer, z0, z1, flutes, depth, mat, pos=(0, 0, 0
 group("01_Environment")
 env_root = link("E01_Noir_Architectural_Stage", pos=(0.0, 0.0, 0.0))
 
-# Enclosed Matte Studio Chamber (guarantees cov = 1.000 across all 4 orbiting Cam variants!)
-make_box("E01a_Studio_Floor", 180.0, 150.0, -4.0, 0.0, 0.05, mat_marble_stage, pos=(0.0, -5.0, 0.0), parent=env_root, segs=1)
-make_box("E01b_Studio_Back_Wall", 180.0, 4.0, 0.0, 95.0, 0.0, mat_studio_wall, pos=(0.0, 52.0, 0.0), parent=env_root, segs=1)
-make_box("E01c_Studio_Front_Wall", 180.0, 4.0, 0.0, 95.0, 0.0, mat_studio_wall, pos=(0.0, -76.0, 0.0), parent=env_root, segs=1)
-make_box("E01d_Studio_Left_Wall", 4.0, 140.0, 0.0, 95.0, 0.0, mat_studio_wall, pos=(-84.0, -10.0, 0.0), parent=env_root, segs=1)
-make_box("E01e_Studio_Right_Wall", 4.0, 140.0, 0.0, 95.0, 0.0, mat_studio_wall, pos=(84.0, -10.0, 0.0), parent=env_root, segs=1)
+# Generously Sized Enclosed Matte Studio Chamber (guarantees cov = 1.000 across all 4 orbiting Cam variants!)
+make_box("E01a_Studio_Floor", 320.0, 280.0, -8.0, 0.0, 0.05, mat_marble_stage, pos=(0.0, -5.0, 0.0), parent=env_root, segs=1)
+make_box("E01b_Studio_Back_Wall", 320.0, 4.0, -40.0, 160.0, 0.0, mat_studio_wall, pos=(0.0, 52.0, 0.0), parent=env_root, segs=1)
+make_box("E01c_Studio_Front_Wall", 320.0, 4.0, -40.0, 160.0, 0.0, mat_studio_wall, pos=(0.0, -76.0, 0.0), parent=env_root, segs=1)
+make_box("E01d_Studio_Left_Wall", 4.0, 280.0, -40.0, 160.0, 0.0, mat_studio_wall, pos=(-84.0, -10.0, 0.0), parent=env_root, segs=1)
+make_box("E01e_Studio_Right_Wall", 4.0, 280.0, -40.0, 160.0, 0.0, mat_studio_wall, pos=(84.0, -10.0, 0.0), parent=env_root, segs=1)
 
 # Stepped Nero-Marquina Architectural Marble Staircase Plinths (Asymmetric Golden-Ratio Rhythm!)
 # Step 1 (Wide Low Architectural Base): Z = 0.0 .. 1.8
@@ -449,7 +449,7 @@ make_box("E02c_Left_Lipstick_Block", 10.6, 9.4, 1.80, LEFT_Z, 0.16, mat_marble_d
 
 # Step 4 (Right Low Foreground Accent Slab for Gold Travel Atomizer): Z = 0.0 .. 1.80 (cleanly separated forward-right!)
 RIGHT_X, RIGHT_Y, RIGHT_Z = 14.4, -5.8, 1.80
-make_box("E02d_Right_Accent_Slab", 9.6, 7.6, 0.0, RIGHT_Z, 0.16, mat_marble_dark, pos=(RIGHT_X, RIGHT_Y, 0.0), rot=(0, 0, radians(-14)), parent=env_root)
+make_box("E02d_Right_Accent_Plinth", 9.6, 7.6, 0.0, RIGHT_Z, 0.16, mat_marble_dark, pos=(RIGHT_X, RIGHT_Y, 0.0), rot=(0, 0, radians(-14)), parent=env_root)
 make_box("E02d_Right_Gold_Trim", 9.66, 7.66, RIGHT_Z - 0.50, RIGHT_Z - 0.36, 0.02, mat_champagne_gold, pos=(RIGHT_X, RIGHT_Y, 0.0), rot=(0, 0, radians(-14)), parent=env_root, segs=1)
 
 # Backlit Translucent Honey-Alabaster Architectural Screen + Fluted Dark-Bronze Flanking Columns (Y = 30.0)!
