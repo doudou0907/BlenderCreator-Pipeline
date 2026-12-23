@@ -1,36 +1,42 @@
 # BlenderCreator Pipeline
 
-[中文首页](README.md) · [Download v0.1.0](https://github.com/doudou0907/BlenderCreator-Pipeline/releases/download/v0.1.0/blendercreator_pipeline-0.1.0.zip) · [Release notes](CHANGELOG.md) · [Report a bug](https://github.com/doudou0907/BlenderCreator-Pipeline/issues/new/choose)
+[中文首页](README.md) · [Download v0.1.0](https://github.com/doudou0907/BlenderCreator-Pipeline/releases/download/v0.1.0/blendercreator_pipeline-0.1.0.zip) · [96 Multi-Cam Frames](docs/cameras.md) · [Architecture](docs/pipeline.md) · [Report a bug](https://github.com/doudou0907/BlenderCreator-Pipeline/issues/new/choose)
 
-Turn a staged product scene into **four 45-second camera moves**. Check mesh intersections, reopen each camera project for consistency and optionally render a 16-frame Cycles contact sequence. The extension works locally without an API key.
+**Demand-driven Multi-Agent Blender 3D production pipeline with automated multi-camera cinematography and closed-loop aesthetic QA.**
+Orchestrates multi-agent workflows for batch high-detail 3D scene generation, BVH zero-clipping & grounding checks, ray-cast-validated 4-variant 45s single-take camera planning, headless Cycles GPU batch rendering, and independent aesthetic review (scoring, defect localization, and targeted rework). Core geometry, camera, and Cycles preview workflows are also packaged as an offline-ready **Blender 5.3 native extension** (no API key required).
 
 | 45s Single-Take Camera Reel (Cycles OptiX) | Blender 5.3 N-Panel Extension UI |
 | :---: | :---: |
 | [![45s Single-Take Camera Reel](docs/images/demo_multicam.gif)](docs/cameras.md) | [![BlenderCreator N-Panel UI in Blender 5.3](docs/images/blender_addon_panel.jpg)](docs/images/blender_addon_panel.jpg) |
 
-| Establishing view | Detail | Return |
-| --- | --- | --- |
-| ![Watch establishing view](docs/images/frames/horology-1-1.jpg) | ![Watch mechanism](docs/images/frames/horology-1-3.jpg) | ![Watch return](docs/images/frames/horology-1-4.jpg) |
+## Independent Aesthetic QA: Rejected Drafts vs. Approved Finals
 
-[Browse all 6 scenes · 96 Cycles multi-cam frames →](docs/cameras.md)
+Passing technical checks does not guarantee commercial quality. The pipeline runs an independent visual QA gate across composition breathing room, glass/metal/stone material separation, color anchoring, grounding, and multi-cam consistency — rejecting sub-par frames with actionable rework tickets.
 
-## Try the watch demo
+| Rejected Draft | Approved Final | Aesthetic Diagnosis & Rework Action |
+| :---: | :---: | :--- |
+| [![Serum early draft](docs/images/qa/cosmetics-before-clutter.jpg)](docs/images/qa/cosmetics-before-clutter.jpg) | [![Serum approved final](docs/images/03_showcase_luxury_cosmetics.jpg)](docs/images/03_showcase_luxury_cosmetics.jpg) | **Monotone palette & tight crop → Color anchor & visual rhythm**: Replaced flat beige tones and cropped side vase with Verde-Alpi veined emerald marble plinth, frosted emerald jar, warm terracotta arches, and a low travertine dish + gold spatula foreground anchor. |
+| [![Floating perfume exploration](docs/images/qa/cosmetics-before-floating.jpg)](docs/images/qa/cosmetics-before-floating.jpg) | [![Noir Ambre approved final](docs/images/06_noir.jpg)](docs/images/06_noir.jpg) | **Floating void → Grounded architectural lighting**: Replaced black-void floating droplets with a 360°-ready obsidian staircase, backlit honey-alabaster monolithic screen, fluted bronze columns, and diagonal crimson-lipstick rhythm. |
+| [![Water-splash exploration](docs/images/qa/cosmetics-before-splash.jpg)](docs/images/qa/cosmetics-before-splash.jpg) | [![Mediterranean material final](docs/images/03_showcase_luxury_cosmetics.jpg)](docs/images/03_showcase_luxury_cosmetics.jpg) | **Blown speculars → Crisp PBR material separation**: Replaced overexposed synthetic splash highlights with 24-facet micro-beveled crystal glass, matte travertine, and directional raking sunlight keeping typography legible across all 4 cameras. |
+| [![Tailor workshop glare draft](docs/images/qa/tailor-before-glare.jpg)](docs/images/qa/tailor-before-glare.jpg) | [![Tailor workshop approved final](docs/images/05_tailor.jpg)](docs/images/05_tailor.jpg) | **Washed-out desk glare → Rembrandt spotlight focus**: Deepened scanned dark-oak plank roughness and switched to a tight top Fresnel spot + 1950K oil-lamp firelight to isolate the 515K-face antique gold-filigree sewing machine. |
 
-1. In Blender 5.3+, open **Edit → Preferences → Get Extensions → Install from Disk** using the upper-right menu. Select the release ZIP, not the source archive.
-2. In the 3D Viewport press **N → BlenderCreator**. Pick an output directory and choose **Try Watch Demo**. No external assets are required.
-3. When the job completes, click **Open Output**. Inspect `Cam01.blend` through `Cam04.blend` and `verify_report.json`. Each job has a separate directory and log.
-4. Enable **Render 16 Cycles frames** before starting a job to sample frames 12, 314, 616 and 1069 for each camera. Rendering can take longer than building the projects.
+## Six Verified Flagship Scenes (Zero Clipping · 96 Multi-Cam Cycles Frames)
 
-## Bring your own product
+| Precision Mechanics | Luxury Cosmetics | Automotive & Motorsport |
+| :---: | :---: | :---: |
+| [![Horology Watch](docs/images/02_showcase_horology_workbench.jpg)](docs/art-examples.md#watch) | [![Mediterranean Serum](docs/images/03_showcase_luxury_cosmetics.jpg)](docs/art-examples.md#serum) | [![Ferrari 296 GTB](docs/images/04_showcase_hypercar_showroom.jpg)](docs/art-examples.md#paint) |
+| [![Antique Tailor](docs/images/05_tailor.jpg)](docs/art-examples.md#tailor) | [![Noir Ambre Parfum](docs/images/06_noir.jpg)](docs/art-examples.md#noir) | [![AMG GT3 Evo](docs/images/07_gt3.jpg)](docs/art-examples.md#paint) |
 
-Save your file with an active camera facing a product collection such as `02_Hero_Product`. Keep props and walls in separate collections. **Check Intersections** writes a separate `clip_report.json`. Review critical overlaps, save changes and run **Build 4 Cameras**. For coverage failures, check set boundaries and the camera direction in `job.log`. Cancelled jobs retain partial results.
+[Browse all 6 scenes · 96 Cycles multi-cam frames →](docs/cameras.md) · [12 Lighting studies →](docs/lighting.md) · [18 Rework criteria →](docs/art-examples.md)
 
-The Windows build was tested with Blender 5.3.1. The planner expects staged product shots. It may reject open sets or scenes with insufficient clearance. A passing consistency check does not certify artistic quality.
+## Quick Start (Blender 5.3+ Extension)
+
+1. In Blender 5.3+, open **Edit → Preferences → Get Extensions → Install from Disk** (top-right menu) and select `blendercreator_pipeline-0.1.0.zip`.
+2. In the 3D Viewport press **N → BlenderCreator**, choose an output directory, and click **Try Watch Demo** (optionally check **Render 16 Cycles frames**).
+3. Click **Open Output** when complete to inspect `Cam01.blend`–`Cam04.blend` and `verify_report.json`. Tested on Windows / Blender 5.3.1.
 
 ## Explore
 
-- [Six scenes](docs/gallery.md) · [Four-camera comparisons](docs/cameras.md) · [Lighting studies](docs/lighting.md)
-- [Art review examples](docs/art-examples.md) · [Acceptance criteria](docs/art-review.md) · [CLI and architecture](docs/pipeline.md)
-- [Build and test](CONTRIBUTING.md) · [MIT license](LICENSE)
-
-The ZIP contains the local camera tools and procedural watch demo. The repository also includes optional visual review and storage modules. The full five-agent orchestration relies on external services. Third-party models are not bundled.
+- [Six scenes & source scripts](docs/gallery.md) · [All 96 multi-cam frames](docs/cameras.md) · [Lighting studies](docs/lighting.md)
+- [Art review examples](docs/art-examples.md) · [Acceptance criteria](docs/art-review.md) · [Multi-agent CLI & architecture](docs/pipeline.md)
+- [Build and test](CONTRIBUTING.md) · [Release notes](CHANGELOG.md) · [MIT license](LICENSE)
