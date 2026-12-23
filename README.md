@@ -2,9 +2,9 @@
 
 **在 Blender 中批量搭建产品场景、规划四机位运镜并校验交付工程。**
 
-同一场景只搭建一次。相机规划器根据主体位置和布景边界生成四条镜头轨迹，再分别保存工程、抽帧渲染。下面按精密机械、美妆和汽车展示六个示例。
+一套布景生成四条镜头轨迹，分别保存工程并抽帧对比。这样可以固定模型、材质与灯光，单独判断相机运动是否展示了新的产品细节。先审主视角，再审动态镜头，避免把同一个资产问题带进四套渲染任务。
 
-[四机位关键帧](docs/cameras.md) · [灯光对比](docs/lighting.md) · [生产流程](#workflow) · [本地运行](#start)
+[美术验收与返工](docs/art-review.md) · [四机位关键帧](docs/cameras.md) · [灯光对比](docs/lighting.md) · [生产流程](#workflow) · [本地运行](#start)
 
 ### 01　精密机械
 
@@ -26,6 +26,18 @@
 | :--- | :--- |
 | [![Ferrari 296 GTB 展厅](docs/images/04_showcase_hypercar_showroom.jpg)](docs/images/04_showcase_hypercar_showroom.jpg) | [![AMG GT3 维修区](docs/images/07_gt3.jpg)](docs/images/07_gt3.jpg) |
 | 用车身轮廓光和地面反射勾勒曲面。 [场景脚本](examples/hypercar_showroom_atelier.py) | 用顶灯和侧向光带呈现金属车漆与湿地反射。 [场景脚本](examples/gt3_motorsport_paddock.py) |
+
+## 一张图为什么会被退回
+
+裁缝工坊要展示缝纫机的铸铁质感和金饰。早期预览中，桌面反光占据了大块前景。最终选片让机身成为画面最醒目的部分，同时保留木纹和工具细节。
+
+| 早期预览 · 桌面亮区分散注意力 | 首页选片 · 局部暖光突出机身 |
+| --- | --- |
+| [![早期预览](docs/images/lighting/tailor-review.png)](docs/images/lighting/tailor-review.png) | [![暗调聚光](docs/images/05_tailor.jpg)](docs/images/05_tailor.jpg) |
+
+**验收顺序**　先排除穿模、贴图丢失、严重遮挡和镜头穿帮，再检查构图、灯光、材质、场景搭配、色彩与运镜。模型问题退回建模，布光和道具问题退回组装，仅在特定机位出现的问题优先检查相机轨迹。
+
+[查看六项美学标准、人工评分表与自动退回条件 →](docs/art-review.md)
 
 <a id="workflow"></a>
 ## 从资产到交付
